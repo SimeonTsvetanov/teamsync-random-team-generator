@@ -48,6 +48,10 @@ function appHtml(): Plugin {
         .replaceAll("%OG_IMAGE_URL%", () => ogImageUrl(app))
         .replace(/^ *%APP_SITE_VERIFICATION%\n/m, () => verification ? `    ${verification}\n` : "") // no empty line when unset
         .replaceAll("%APP_MORE_TOOLS%", () => app.moreTools.replaceAll("&", "&amp;"))
+        // English in the static page (crawlers, no JS); i18n/index.ts swaps text + address per language.
+        .replace("%APP_ALSO_IN_TEXT%", () => escapeHtml(app.alsoIn.text))
+        .replace("%APP_ALSO_IN_LINK%", () => escapeHtml(app.alsoIn.linkText))
+        .replace("%APP_ALSO_IN_URL%", () => escapeHtml(app.alsoIn.url))
         .replaceAll("%APP_LANG%", () => app.languages[0] ?? "en")
         .replaceAll("%APP_VERSION%", () => escapeHtml(app.version)) // no-JS footer too; = package.json (generate.ts checks)
         .replaceAll("%BUILD_YEAR%", () => String(new Date().getFullYear()))

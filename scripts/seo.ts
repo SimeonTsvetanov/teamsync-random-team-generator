@@ -252,14 +252,14 @@ function agentSummary(app: AppConfig): string[] {
 
 /**
  * Returns llms.txt in the llmstxt.org format (seo-geo §8): H1 → `>` summary → plain paragraphs
- * (what it does, limits, privacy, FAQ answers) → link-only `## Use it` → `## Optional`.
+ * (what it does, limits, privacy, where else it is available, FAQ answers) → link-only `## Use it` → `## Optional`.
  * Tables and parameter lists belong in llms-full.txt.
  */
 export function llmsTxt(app: AppConfig): string {
   return [
     `# ${app.name}`, "", `> ${app.description}`, "",
     `How to use it: ${app.help.steps.join(" ")}`, "",
-    ...[limitsSentence(app), `Privacy: ${privacySummary(app)}`].filter(Boolean).flatMap((p) => [p, ""]),
+    ...[limitsSentence(app), `Privacy: ${privacySummary(app)}`, `Also available inside ${app.alsoIn.appName}: ${app.alsoIn.url}`].filter(Boolean).flatMap((p) => [p, ""]),
     ...app.faq.flatMap((f) => [`${f.q} ${f.a}`, ""]),
     ...agentSummary(app).flatMap((p) => [p, ""]),
     "## Use it", ...useItLinks(app), "",

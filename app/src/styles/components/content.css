@@ -1,4 +1,4 @@
-/* Main-screen content: hidden hero, empty state, panels, how-it-works + FAQ, About credits. */
+/* Main-screen content: hidden hero, empty state, panels, how-it-works + FAQ, also-in link, About credits. */
 @layer components {
   /* || Components: hero */
   /* Phone = app, not a web page (forge-design → responsive-layout §2): the main screen is the tool
@@ -122,6 +122,29 @@
       margin: var(--space-2) 0 0;
       color: var(--color-text-secondary);
     }
+  }
+
+  /* || Components: also in Quizmage */
+  /* Page text, so it shows wherever the FAQ does (phone + desktop browsers) and hides with it in the
+     installed app and embeds (DECISIONS 2026-12-08). */
+  .also-in {
+    margin: var(--space-8) 0 0;
+    color: var(--color-text-secondary);
+
+    @media (display-mode: standalone) {
+      display: none;
+    }
+
+    .is-embed & {
+      display: none;
+    }
+  }
+
+  /* A full 44 px target on phones; inline-flex keeps the link text on one wrapped line. */
+  .also-in-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
   }
 
   /* || Components: credits (About) */

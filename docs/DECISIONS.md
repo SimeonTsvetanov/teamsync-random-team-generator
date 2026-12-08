@@ -177,3 +177,16 @@ Format: `date · decision · reason`. Newest last.
   `TeamSync1` (the only changed assertion). The repository is public, so the constant and these rules
   are visible to anyone who reads the source. Documented only here (not in CHANGELOG, Help, README,
   llms.txt or the user docs).
+- **2026-12-08 · Link to Quizmage, visible, no redirect (Moni; v1.0.5).** One sentence with a normal
+  `<a href>` under the FAQ of the standalone page: "TeamSync is also part of Quizmage, a free toolkit
+  for quiz and game nights: random team generator in Quizmage" → https://quizmage.com/team-generator/
+  (Bulgarian: „генератор на отбори в Quizmage“ → https://quizmage.com/bg/team-generator/, switched
+  with the language like the other page texts). In the static HTML (crawlers, no JS), shown wherever
+  the FAQ is (phone and desktop browsers; hidden in the installed app and embeds like the FAQ), a
+  44 px tap target, new tab with `rel="noopener"` like the other outbound links, no `nofollow`, no
+  redirect, no canonical change. Texts in `app.config.ts` (`alsoIn`, `l10n.bg.alsoIn`); llms.txt gets
+  "Also available inside Quizmage: https://quizmage.com/team-generator/". Not in `packages/miniapp`
+  (the team screen Quizmage mounts). No privacy change: an ordinary outbound link sends no data (the
+  page's referrer policy gives Quizmage only the origin). *Reason:* Quizmage D7 (2026-12-07: TeamSync
+  stays its own site and links to Quizmage); SEO audit 2026-12-08: two sites of one owner answer the
+  same search ("random team generator") and TeamSync did not mention Quizmage at all.

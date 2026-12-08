@@ -126,6 +126,10 @@ describe("llmsTxt", () => {
     for (const faq of app.faq) expect(sections[0]).toContain(`${faq.q} ${faq.a}`);
   });
 
+  it("says the tool is also inside Quizmage, as a plain paragraph before the link sections", () => {
+    expect(sections[0]).toContain("\nAlso available inside Quizmage: https://quizmage.com/team-generator/\n");
+  });
+
   it("has only `- [name](url): note` lines under H2 sections", () => {
     for (const section of sections.slice(1)) {
       const lines = section.split("\n").slice(1).filter((l) => l.trim());

@@ -6,14 +6,16 @@ import { defineConfig, devices } from "@playwright/test";
 // only. One suite alone: `pnpm e2e:miniapp` or `pnpm e2e:shell`.
 // `E2E_BASE_URL` runs them against a deployed site (e.g. the live URL) without a preview server.
 const DEPLOYED_URL = process.env["E2E_BASE_URL"];
+// E2E_PORT: another preview port when a second app's tests run on this machine at the same time (default 4173).
+const PORT = process.env["E2E_PORT"] ?? "4173";
 
 export default defineConfig({
   testDir: "tests/e2e",
   // CI: no stray test.only, 2 retries + a trace of the first retry; `--fail-on-flaky-tests` turns a pass-on-retry red (testing §4).
   forbidOnly: !!process.env["CI"],
   retries: process.env["CI"] ? 2 : 0,
-  use: { trace: "on-first-retry", baseURL: DEPLOYED_URL ?? "http://localhost:4173/teamsync-random-team-generator/" },
-  ...(DEPLOYED_URL === undefined ? { webServer: { command: "pnpm -F app preview --port 4173 --strictPort", port: 4173, reuseExistingServer: !process.env["CI"] } } : {}),
+  use: { trace: "on-first-retry", baseURL: DEPLOYED_URL ?? `http://localhost:${PORT}/teamsync-random-team-generator/` },
+  ...(DEPLOYED_URL === undefined ? { webServer: { command: `pnpm -F app preview --port ${PORT} --strictPort`, port: Number(PORT), reuseExistingServer: !process.env["CI"] } } : {}),
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "webkit", use: { ...devices["Desktop Safari"] } },

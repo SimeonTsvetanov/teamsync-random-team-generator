@@ -41,12 +41,20 @@ export interface EmbedMessageDoc {
   readonly payload: readonly FieldDoc[]; // fields next to `type`; [] = none
 }
 
+/** The sentence and link to a bigger app of the same owner that also contains this tool (page text under the FAQ). */
+export interface AlsoIn {
+  readonly text: string; // sentence before the link, ends with ":"
+  readonly linkText: string; // descriptive anchor text (what the page is, never "here")
+  readonly url: string; // the tool's page in that app, in this language
+}
+
 /** Texts shown to users that also exist in another UI language (forge-app-shell → i18n §3). */
 export interface AppText {
   readonly tagline: string;
   readonly description: string;
   readonly help: AppConfig["help"];
   readonly faq: AppConfig["faq"];
+  readonly alsoIn: AlsoIn;
 }
 
 export interface AppConfig {
@@ -90,6 +98,8 @@ export interface AppConfig {
   };
   /** "More free tools" link (footer, 404). Until the hub site simeontsvetanov.github.io exists: the GitHub list. */
   readonly moreTools: string;
+  /** A normal, crawlable link to the owner's bigger app with this tool inside (no redirect, no canonical change); `appName` feeds llms.txt. */
+  readonly alsoIn: AlsoIn & { readonly appName: string };
   readonly author: { readonly name: string; readonly country: string; readonly linkedin?: string; readonly github?: string }; // Legal notice, About, Support, JSON-LD
   /** `wasm: true` adds 'wasm-unsafe-eval' to script-src — only when the build ships .wasm (forge-engineering → security §1). */
   readonly csp?: { readonly wasm?: boolean };
@@ -105,7 +115,7 @@ export const app = {
   description: "Split any list of names into fair, random teams in seconds. Free, private and works offline — everything runs in your browser.",
   url: "https://simeontsvetanov.github.io/teamsync-random-team-generator/",
   repo: "https://github.com/SimeonTsvetanov/teamsync-random-team-generator",
-  version: "1.0.4",
+  version: "1.0.5",
   languages: ["en", "bg"],
   accent: "#3DDC97", // Moni 2026-11-06: fresh mint green; dark text on it (9.5:1), chosen automatically by generate.ts
   categories: ["utilities", "productivity", "sports", "education"],
@@ -166,9 +176,22 @@ export const app = {
       description: "Разделете всеки списък с имена на честни, случайни отбори за секунди. Безплатно, поверително и работи без интернет — всичко се изпълнява в браузъра.",
       help: { steps: teamsHelp.bg.steps, features: teamsHelp.bg.features },
       faq: teamsHelp.bg.faq,
+      alsoIn: {
+        text: "TeamSync е и част от Quizmage — безплатен набор от инструменти за куиз и игрални вечери:",
+        linkText: "генератор на отбори в Quizmage",
+        url: "https://quizmage.com/bg/team-generator/",
+      },
     },
   },
   moreTools: "https://github.com/SimeonTsvetanov?tab=repositories&q=simeonts-microapp",
+  // Quizmage contains this team generator as one of its tools; TeamSync stays its own site and links
+  // to it (DECISIONS 2026-12-08, Quizmage D7).
+  alsoIn: {
+    appName: "Quizmage",
+    text: "TeamSync is also part of Quizmage, a free toolkit for quiz and game nights:",
+    linkText: "random team generator in Quizmage",
+    url: "https://quizmage.com/team-generator/",
+  },
   author: { name: "Simeon Tsvetanov", country: "Bulgaria", linkedin: "https://www.linkedin.com/in/simeon-tsvetanov-a00963159", github: "https://github.com/SimeonTsvetanov" },
   faq: teamsHelp.en.faq,
   shortcuts: [{ name: "Make 2 teams", url: "./?teams=2" }, { name: "Make 3 teams", url: "./?teams=3" }],

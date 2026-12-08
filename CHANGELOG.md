@@ -4,6 +4,10 @@ All notable user-facing changes. Format: Keep a Changelog · SemVer.
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-08
+### Added
+- Under the FAQ, a link to the random team generator in Quizmage, a free toolkit for quiz and game nights that also includes TeamSync.
+
 ## [1.0.4] - 2026-11-22
 ### Changed
 - The copied and shared teams can now name the app they were made in (for use inside Quizzard).
@@ -34,7 +38,8 @@ All notable user-facing changes. Format: Keep a Changelog · SemVer.
 - Links like ?teams=3 open TeamSync with 3 teams selected.
 - AI agents can make teams too, with the local MCP tool make_teams.
 
-[Unreleased]: https://github.com/SimeonTsvetanov/teamsync-random-team-generator/compare/v1.0.4...HEAD
+[Unreleased]: https://github.com/SimeonTsvetanov/teamsync-random-team-generator/compare/v1.0.5...HEAD
+[1.0.5]: https://github.com/SimeonTsvetanov/teamsync-random-team-generator/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/SimeonTsvetanov/teamsync-random-team-generator/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/SimeonTsvetanov/teamsync-random-team-generator/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/SimeonTsvetanov/teamsync-random-team-generator/compare/v1.0.1...v1.0.2

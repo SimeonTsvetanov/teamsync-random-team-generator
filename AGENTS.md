@@ -31,5 +31,5 @@ tests/docs      docs screenshots (shots.ts) docs/how-to|reference|about|images  
 
 ## Commands
 `pnpm i` · `pnpm dev` · `pnpm verify` (lint+typecheck+test+docs:check+build) · `pnpm e2e` (both suites; `e2e:miniapp`, `e2e:shell`;
-`E2E_BASE_URL=<url>` = against a deployed site, no preview server) · `pnpm generate` ·
+`E2E_BASE_URL=<url>` = against a deployed site, no preview server; `E2E_PORT=<port>` = preview on another port than 4173) · `pnpm generate` ·
 `pnpm docs:images` (light+dark docs screenshots)

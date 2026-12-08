@@ -87,4 +87,10 @@ export function applyStatic(root: ParentNode = document): void {
       return d;
     }));
   });
+  // The link to Quizmage follows the language: its address differs per language too.
+  root.querySelectorAll<HTMLElement>("[data-text=also-in-text]").forEach((el) => { el.textContent = at.alsoIn.text; });
+  root.querySelectorAll<HTMLAnchorElement>("a[data-text=also-in-link]").forEach((el) => {
+    el.textContent = at.alsoIn.linkText;
+    el.href = at.alsoIn.url;
+  });
 }
