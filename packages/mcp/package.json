@@ -33,11 +33,11 @@
   },
   "dependencies": {
     "@simeonts/teamsync-random-team-generator-core": "workspace:^",
-    "@modelcontextprotocol/server": "^2.4.0",
+    "@modelcontextprotocol/server": "^2.5.0",
     "zod": "^4.6.0"
   },
   "devDependencies": {
-    "@types/node": "^24.19.0"
+    "@types/node": "^24.19.4"
   },
   "engines": {
     "node": ">=22"
